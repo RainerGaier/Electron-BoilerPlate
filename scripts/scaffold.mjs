@@ -33,7 +33,20 @@ function copyDir(from, to) {
 }
 
 function copyFileWithReplacements(srcPath, dstPath) {
-  const isText = /\.(json|ts|tsx|js|cjs|mjs|md|html|css|ya?ml|gitignore|gitattributes|config|tsconfig|txt)$/i.test(path.basename(srcPath));
+  const base = path.basename(srcPath);
+
+  // ✅ Special handling for README files
+  if (base === 'README.scaffold.md') {
+    // Rename scaffold template → README.md
+    dstPath = path.join(path.dirname(dstPath), 'README.md');
+  }
+  if (base === 'README.md') {
+    // Skip the boilerplate's own README
+    return;
+  }
+
+  const isText = /\.(json|ts|tsx|js|cjs|mjs|md|html|css|ya?ml|gitignore|gitattributes|config|tsconfig|txt)$/i.test(base);
+
   if (isText) {
     let txt = fs.readFileSync(srcPath, 'utf8');
     for (const [k, v] of Object.entries(REPLACEMENTS)) {
@@ -46,6 +59,7 @@ function copyFileWithReplacements(srcPath, dstPath) {
     fs.copyFileSync(srcPath, dstPath);
   }
 }
+
 
 function ensureGitignore(projectRoot) {
   const gi = path.join(projectRoot, '.gitignore');
