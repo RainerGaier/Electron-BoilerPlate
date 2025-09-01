@@ -1,23 +1,26 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
+import path from 'node:path'
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
     plugins: [react()],
-    root: './src/renderer',
+    root: path.resolve(__dirname, 'src/renderer'),
     server: {
         port: 5173,
         strictPort: true
     },
+    base: mode === 'development' ? '/' : './',
     build: {
-        outDir: '../../dist/renderer',
+        outDir: path.resolve(__dirname, 'dist/renderer'),
         emptyOutDir: true
     },
     resolve: {
         alias: {
-            electron: 'electron' // ensure it never gets replaced by polyfills
+            electron: 'electron'
         }
     },
     optimizeDeps: {
-        exclude: ['electron'] // do not pre-bundle electron
+        exclude: ['electron']
     }
-})
+}))
+

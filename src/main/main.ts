@@ -11,22 +11,19 @@ function createWindow() {
         width: 900,
         height: 700,
         webPreferences: {
-            preload: isDev
-                ? path.join(process.cwd(), 'src/preload/preload.js') // DEV: load directly from src
-                : path.join(__dirname, '../preload/preload.js'),     // PROD: from dist
+            preload: path.join(__dirname, '../preload/preload.js'),
             contextIsolation: true,
             nodeIntegration: false
         }
-    })
+    });
 
-    const devUrl = process.env.VITE_DEV_SERVER_URL
-    if (isDev && devUrl) {
-        console.log('[main] loading dev URL:', devUrl)
-        win.loadURL(devUrl)
+    if (isDev && process.env.VITE_DEV_SERVER_URL) {
+        console.log('[main] loading dev URL:', process.env.VITE_DEV_SERVER_URL);
+        win.loadURL(process.env.VITE_DEV_SERVER_URL).catch(console.error);
     } else {
-        const prodIndex = path.join(__dirname, '../../dist/renderer/index.html')
-        console.log('[main] loading prod file:', prodIndex)
-        win.loadFile(prodIndex)
+        const prodIndex = path.join(__dirname, '../renderer/index.html');
+        console.log('[main] loading prod file:', prodIndex);
+        win.loadFile(prodIndex).catch(console.error);
     }
 }
 
