@@ -1,7 +1,7 @@
-# electron-tests
+# __APP_NAME__
 
 
-A learning project to build desktop apps with **Electron + Vite + React + TypeScript + Tailwind**.
+A learning project to build desktop apps with **__DESCRIPTION__**.
 
 
 ## Goals

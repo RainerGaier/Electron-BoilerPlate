@@ -1,10 +1,10 @@
 {
-  "name": "electron-tests",
+  "name": "__APP_NAME__",
   "private": true,
   "version": "0.1.0",
-  "description": "Learning scaffold: Electron + Vite + React + TS + Tailwind",
+  "description": "__DESCRIPTION__",
+  "productName":"__PROD_NAME__",
   "main": "src/main/main.ts",
-  "type": "module",
   "scripts": {
     "dev:renderer": "vite",
     "watch:main": "tsc -p tsconfig.node.json --watch",
@@ -16,7 +16,8 @@
     "build:main": "tsc -p tsconfig.node.json",
     "build:preload": "cpx \"src/preload/**/*.js\" dist/preload",
     "build": "npm run build:renderer && npm run build:main && npm run build:preload",
-    "start": "electron ."
+    "start": "electron .",
+    "scaffold": "node scripts/scaffold.mjs"
   },
   "dependencies": {
     "electron": "^31.3.1",
